@@ -217,6 +217,7 @@ The app must already be installed on that simulator, for example by running it o
 ### 2026-12-01
 
 - Saved programs can be reordered now. A move changes the list order only, so the program keeps its own edit time.
+- An empty library now fills itself with editable copies of Push A, Pull A, and Legs. A store that already holds a program is left alone.
 
 ### 2026-11-18
 

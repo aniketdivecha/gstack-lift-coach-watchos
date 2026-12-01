@@ -30,6 +30,27 @@ extension Array where Element == Program {
     }
 }
 
+public extension ProgramStore {
+    /// Fills an empty library with editable copies of the starter programs.
+    ///
+    /// Returns the library as it stands after the call. A store that already
+    /// holds a program is left alone, so a first launch cannot overwrite real
+    /// work with samples.
+    @discardableResult
+    func seedIfEmpty(now: Date = .now) async throws -> [Program] {
+        let existing = try await programs()
+        guard existing.isEmpty else { return existing }
+
+        var seeded: [Program] = []
+        for sample in SamplePrograms.all {
+            let copy = sample.editableCopy(named: sample.name, now: now)
+            try await save(copy)
+            seeded.append(copy)
+        }
+        return seeded
+    }
+}
+
 /// Keeps programs in memory for previews, tests, and the first iPhone build.
 /// Insertion order is preserved so a list does not reshuffle under the user.
 public actor InMemoryProgramStore: ProgramStore {

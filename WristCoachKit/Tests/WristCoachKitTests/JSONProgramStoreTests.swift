@@ -101,4 +101,17 @@ struct JSONProgramStoreTests {
 
         #expect(try await store.programs().map(\.name) == ["Push A", "Pull A"])
     }
+
+    @Test("seeded starter programs persist to disk")
+    func seedPersists() async throws {
+        let (store, directory) = makeStore()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let fileURL = directory.appendingPathComponent("programs.json")
+
+        let seeded = try await store.seedIfEmpty()
+
+        let reopened = JSONProgramStore(fileURL: fileURL)
+        #expect(try await reopened.programs() == seeded)
+        #expect(seeded.count == SamplePrograms.all.count)
+    }
 }

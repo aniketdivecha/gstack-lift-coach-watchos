@@ -108,4 +108,38 @@ struct ProgramStoreTests {
         let moved = try await store.program(id: SamplePrograms.pullA.id)
         #expect(moved?.updatedAt == SamplePrograms.pullA.updatedAt)
     }
+
+    @Test("an empty store receives editable starter programs")
+    func seedsEmptyStore() async throws {
+        let store = InMemoryProgramStore()
+        let now = Date(timeIntervalSince1970: 3_000)
+
+        let seeded = try await store.seedIfEmpty(now: now)
+
+        #expect(seeded.map(\.name) == ["Push A", "Pull A", "Legs"])
+        #expect(seeded.allSatisfy { $0.isValid })
+        #expect(seeded.map(\.id) != SamplePrograms.all.map(\.id))
+        #expect(seeded.allSatisfy { $0.createdAt == now })
+        #expect(try await store.programs() == seeded)
+    }
+
+    @Test("seeding twice keeps the first library")
+    func seedingTwiceKeepsTheFirstLibrary() async throws {
+        let store = InMemoryProgramStore()
+        let first = try await store.seedIfEmpty()
+        let second = try await store.seedIfEmpty()
+
+        #expect(second.map(\.id) == first.map(\.id))
+        #expect(try await store.programs().count == SamplePrograms.all.count)
+    }
+
+    @Test("seeding leaves a non-empty store alone")
+    func seedingSkipsNonEmptyStore() async throws {
+        let store = InMemoryProgramStore(programs: [SamplePrograms.pushA])
+
+        let library = try await store.seedIfEmpty(now: Date(timeIntervalSince1970: 3_000))
+
+        #expect(library == [SamplePrograms.pushA])
+        #expect(try await store.programs() == [SamplePrograms.pushA])
+    }
 }

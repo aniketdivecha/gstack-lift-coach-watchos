@@ -160,3 +160,4 @@ If a step needs Xcode and Xcode is not available, skip it, note it under Blocked
 - 2026-11-18: editable program copies with fresh ids
 - 2026-11-18: rough session duration estimate
 - 2026-12-01: saved programs can be reordered
+- 2026-12-01: empty libraries seed from the starter programs
