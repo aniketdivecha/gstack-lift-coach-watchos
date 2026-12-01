@@ -214,6 +214,10 @@ The app must already be installed on that simulator, for example by running it o
 
 ## Changelog
 
+### 2026-12-01
+
+- Saved programs can be reordered now. A move changes the list order only, so the program keeps its own edit time.
+
 ### 2026-11-18
 
 - Added program copies. A copy gets a new program id and new exercise ids, because a copy that kept them would overwrite the original in the store and confuse the editor list.

@@ -74,4 +74,31 @@ struct JSONProgramStoreTests {
             // The specific error is JSONDecoder's business, not ours.
         }
     }
+
+    @Test("a move persists across store instances")
+    func movePersists() async throws {
+        let (store, directory) = makeStore()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let fileURL = directory.appendingPathComponent("programs.json")
+        try await store.save(SamplePrograms.pushA)
+        try await store.save(SamplePrograms.pullA)
+        try await store.save(SamplePrograms.legs)
+
+        try await store.move(id: SamplePrograms.legs.id, to: 0)
+
+        let reopened = JSONProgramStore(fileURL: fileURL)
+        #expect(try await reopened.programs().map(\.name) == ["Legs", "Push A", "Pull A"])
+    }
+
+    @Test("moving an unknown id leaves the order alone")
+    func moveUnknownIdLeavesOrderAlone() async throws {
+        let (store, directory) = makeStore()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        try await store.save(SamplePrograms.pushA)
+        try await store.save(SamplePrograms.pullA)
+
+        try await store.move(id: UUID(), to: 1)
+
+        #expect(try await store.programs().map(\.name) == ["Push A", "Pull A"])
+    }
 }

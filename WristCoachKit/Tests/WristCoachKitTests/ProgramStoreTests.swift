@@ -67,4 +67,45 @@ struct ProgramStoreTests {
         #expect(try await store.programs().count == 1)
         #expect(try await store.programs().first?.name == "Legs")
     }
+
+    @Test("moving a program reorders the list")
+    func moveReorders() async throws {
+        let store = InMemoryProgramStore(
+            programs: [SamplePrograms.pushA, SamplePrograms.pullA, SamplePrograms.legs]
+        )
+
+        try await store.move(id: SamplePrograms.legs.id, to: 0)
+
+        #expect(try await store.programs().map(\.name) == ["Legs", "Push A", "Pull A"])
+    }
+
+    @Test("moving past the end puts the program last")
+    func movePastTheEndClamps() async throws {
+        let store = InMemoryProgramStore(
+            programs: [SamplePrograms.pushA, SamplePrograms.pullA, SamplePrograms.legs]
+        )
+
+        try await store.move(id: SamplePrograms.pushA.id, to: 99)
+
+        #expect(try await store.programs().map(\.name) == ["Pull A", "Legs", "Push A"])
+    }
+
+    @Test("moving an unknown id changes nothing")
+    func moveUnknownIdDoesNothing() async throws {
+        let store = InMemoryProgramStore(programs: [SamplePrograms.pushA, SamplePrograms.pullA])
+
+        try await store.move(id: UUID(), to: 0)
+
+        #expect(try await store.programs().map(\.name) == ["Push A", "Pull A"])
+    }
+
+    @Test("moving a program leaves its timestamp alone")
+    func moveKeepsUpdatedAt() async throws {
+        let store = InMemoryProgramStore(programs: [SamplePrograms.pushA, SamplePrograms.pullA])
+
+        try await store.move(id: SamplePrograms.pullA.id, to: 0)
+
+        let moved = try await store.program(id: SamplePrograms.pullA.id)
+        #expect(moved?.updatedAt == SamplePrograms.pullA.updatedAt)
+    }
 }
