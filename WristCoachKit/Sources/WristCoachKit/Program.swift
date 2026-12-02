@@ -170,7 +170,9 @@ public struct Program: Codable, Equatable, Identifiable, Sendable {
             if exercise.targetReps < 1 {
                 issues.append(.invalidRepCount(index: index, reps: exercise.targetReps))
             }
-            if exercise.targetWeight < 0 {
+            // A NaN weight compares false against zero, and an infinite one
+            // encodes as nothing useful. Reject both before the encoder does.
+            if !exercise.targetWeight.isFinite || exercise.targetWeight < 0 {
                 issues.append(.invalidWeight(index: index, weight: exercise.targetWeight))
             }
             if exercise.restSeconds < 0 {

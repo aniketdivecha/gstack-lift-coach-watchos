@@ -214,6 +214,10 @@ The app must already be installed on that simulator, for example by running it o
 
 ## Changelog
 
+### 2026-12-02
+
+- Weights that are not finite are rejected now. A NaN weight used to pass validation and then fail inside the JSON encoder with a less useful error.
+
 ### 2026-12-01
 
 - Saved programs can be reordered now. A move changes the list order only, so the program keeps its own edit time.

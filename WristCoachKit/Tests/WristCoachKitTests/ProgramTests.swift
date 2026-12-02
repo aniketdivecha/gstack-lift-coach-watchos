@@ -335,4 +335,20 @@ struct ProgramTests {
         #expect(program.movingExercise(from: 9, to: 0) == program)
         #expect(program.movingExercise(from: 0, to: 0) == program)
     }
+
+    @Test("weights that are not finite are rejected")
+    func nonFiniteWeightsAreRejected() {
+        let weights: [Double] = [.nan, .infinity, -.infinity]
+
+        for weight in weights {
+            let program = makeProgram(exercises: [makeExercise(weight: weight)])
+            let rejected = program.validationIssues.contains { issue in
+                guard case .invalidWeight(let index, let value) = issue else { return false }
+                return index == 0 && (value.isNaN ? weight.isNaN : value == weight)
+            }
+
+            #expect(rejected, "\(weight) should be rejected")
+            #expect(!program.isValid)
+        }
+    }
 }
