@@ -162,3 +162,4 @@ If a step needs Xcode and Xcode is not available, skip it, note it under Blocked
 - 2026-12-01: saved programs can be reordered
 - 2026-12-01: empty libraries seed from the starter programs
 - 2026-12-02: non-finite weights rejected before send
+- 2026-12-02: versioned program archive for export and import

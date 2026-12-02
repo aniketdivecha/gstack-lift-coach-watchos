@@ -217,6 +217,7 @@ The app must already be installed on that simulator, for example by running it o
 ### 2026-12-02
 
 - Weights that are not finite are rejected now. A NaN weight used to pass validation and then fail inside the JSON encoder with a less useful error.
+- Programs can be exported as a versioned JSON file and read back with validation. The format version travels with the file, so an unreadable archive is refused instead of half-loaded.
 
 ### 2026-12-01
 
