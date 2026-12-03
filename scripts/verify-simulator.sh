@@ -62,7 +62,13 @@ echo "Using simulator $UDID"
 if ! xcodebuild -project "$ROOT/WristCoach.xcodeproj" -scheme "$SCHEME" \
     -destination "id=$UDID" -derivedDataPath "$DATA_DIR" clean build \
     > "$BUILD_LOG" 2>&1; then
-  tail -20 "$BUILD_LOG" >&2 || echo "verify-simulator: could not read $BUILD_LOG" >&2
+  TAIL_RC=0
+  TAIL_OUT="$(tail -20 "$BUILD_LOG" 2>&1)" || TAIL_RC=$?
+  if [[ "$TAIL_RC" -ne 0 ]]; then
+    echo "verify-simulator: tail of $BUILD_LOG failed (rc=$TAIL_RC): $TAIL_OUT" >&2
+  else
+    printf '%s\n' "$TAIL_OUT" >&2
+  fi
   fail BUILD "xcodebuild clean build failed"
 fi
 pass BUILD "xcodebuild clean build succeeded"
