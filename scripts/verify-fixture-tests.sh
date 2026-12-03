@@ -154,5 +154,20 @@ check setup_skips_malformed_uuid 0 \
   VERIFY_SIM_DEVICES_FILE="$WORK/devices-bad-uuid.txt" \
   -- "Using simulator $UUID_OK" "PASS LOG-CLEAN"
 
+printf '%s\n' 'sentinel' > "$WORK/guard-target"
+mkdir "$WORK/guard-dd"
+ln -s "$WORK/guard-target" "$WORK/guard-dd/build.log"
+stub_out="$(env VERIFY_SIM_BUILD_FAIL=1 VERIFY_SIM_UNLINK_BUILD_LOG=1 \
+  /bin/bash "$FIXTURES/xcodebuild" -derivedDataPath "$WORK/guard-dd" 2>&1)"
+stub_rc=$?
+if [ "$stub_rc" -eq 1 ] && [ -L "$WORK/guard-dd/build.log" ] && [ -f "$WORK/guard-target" ]; then
+  pass=$((pass + 1))
+  echo "PASS build_log_symlink_refuses_unlink"
+else
+  fail=$((fail + 1))
+  echo "FAIL build_log_symlink_refuses_unlink: rc=$stub_rc, link kept: $([ -L "$WORK/guard-dd/build.log" ] && echo yes || echo no), target kept: $([ -f "$WORK/guard-target" ] && echo yes || echo no)" >&2
+  printf '%s\n' "$stub_out" >&2
+fi
+
 echo "fixture results: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

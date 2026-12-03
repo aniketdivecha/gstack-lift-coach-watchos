@@ -8,7 +8,7 @@ for a in "$@"; do
 done
 if [ "${VERIFY_SIM_BUILD_FAIL:-0}" = "1" ]; then
   printf '%s\n' "${VERIFY_SIM_BUILD_LOG:-** BUILD FAILED **}"
-  if [ "${VERIFY_SIM_UNLINK_BUILD_LOG:-0}" = "1" ] && [ -n "$dd" ]; then
+  if [ "${VERIFY_SIM_UNLINK_BUILD_LOG:-0}" = "1" ] && [ -n "$dd" ] && [ ! -L "$dd/build.log" ]; then
     rm -f "$dd/build.log"
   fi
   exit 1
