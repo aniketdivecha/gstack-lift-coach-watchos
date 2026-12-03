@@ -159,6 +159,14 @@ Motion fixtures live in `Tests/Fixtures`. `bench_press_8_reps.json` describes sa
 
 The script calls `swift test` from `WristCoachKit` and adds the Command Line Tools plugin path when full Xcode is not selected. CI runs the same script on a macOS runner.
 
+### Simulator verification
+
+```bash
+./scripts/verify-simulator.sh
+```
+
+Runs a headless end-to-end check on a watchOS simulator: picks the first booted watchOS device (booting `Apple Watch Series 12 (46mm)` if none), clean-builds the app into a temporary derived-data directory, installs and launches it, and after 20 seconds verifies the process is alive and the app's simulator log has no error, exception, or crash lines. It prints one PASS/FAIL line per stage (`BUILD`, `INSTALL`, `LAUNCH`, `ALIVE`, `LOG-CLEAN`) and exits non-zero naming the first failing stage.
+
 ### Screenshot harness
 
 Any screen can be opened directly, without walking the flow, by setting `WRISTCOACH_V5_SCREEN`. Set it in the scheme under **Edit Scheme > Run > Arguments > Environment Variables**, or pass it at launch.
