@@ -165,7 +165,7 @@ The script calls `swift test` from `WristCoachKit` and adds the Command Line Too
 ./scripts/verify-simulator.sh
 ```
 
-Runs a headless end-to-end check on a watchOS simulator: picks the first booted watchOS device, or if none boots one from the available watchOS devices (preferring `Apple Watch Series 12 (46mm)`; devices under an `Unavailable` runtime are never picked), clean-builds the app into a temporary derived-data directory, installs and launches it, and after 20 seconds verifies the process is alive and the app's simulator log has no error/fault-level or crash-signature lines (SIGABRT, SIGSEGV, EXC_BAD_ACCESS, watchdog, fatal error). It prints one PASS/FAIL line per stage (`SETUP`, `BUILD`, `INSTALL`, `LAUNCH`, `ALIVE`, `LOG-CLEAN`), exits non-zero naming the first failing stage, and keeps its temporary directory (including the build log) when a stage fails.
+Runs a headless end-to-end check on a watchOS simulator: picks the first booted watchOS device, or if none boots one from the available watchOS devices (preferring `Apple Watch Series 12 (46mm)`; devices under an `Unavailable` runtime are never picked), clean-builds the app into a temporary derived-data directory, installs and launches it, and after 20 seconds verifies the process is alive and the app's simulator log has no error/fault-level or crash-signature lines (SIGABRT, SIGSEGV, SIGBUS, SIGILL, EXC_BAD_ACCESS, EXC_CRASH, watchdog, fatal error). It prints one PASS/FAIL line per stage (`SETUP`, `BUILD`, `INSTALL`, `LAUNCH`, `ALIVE`, `LOG-CLEAN`), exits non-zero naming the first failing stage, and keeps its temporary directory (including the build log) when a stage fails.
 
 ### Screenshot harness
 
