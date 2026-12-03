@@ -155,3 +155,11 @@ If a step needs Xcode and Xcode is not available, skip it, note it under Blocked
 - 2026-10-28: 1.2 program payload validation and size guard
 - 2026-10-29: 1.3 phone-side sync coordinator and fake transport
 - 2026-10-30: 1.4 watch-side receiver with validation
+- 2026-11-13: program editing helpers for add, remove, and reorder
+- 2026-11-13: planned volume totals in a single weight unit
+- 2026-11-18: editable program copies with fresh ids
+- 2026-11-18: rough session duration estimate
+- 2026-12-01: saved programs can be reordered
+- 2026-12-01: empty libraries seed from the starter programs
+- 2026-12-02: non-finite weights rejected before send
+- 2026-12-02: versioned program archive for export and import

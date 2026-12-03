@@ -45,6 +45,16 @@ public actor JSONProgramStore: ProgramStore {
         try write(items)
     }
 
+    public func move(id: UUID, to index: Int) throws {
+        var items = try programs()
+        let order = items.map(\.id)
+        items.moveProgram(id: id, to: index)
+
+        // A no-op move should not touch the file.
+        guard items.map(\.id) != order else { return }
+        try write(items)
+    }
+
     private func write(_ items: [Program]) throws {
         let directory = fileURL.deletingLastPathComponent()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

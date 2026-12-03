@@ -218,6 +218,26 @@ The app must already be installed on that simulator, for example by running it o
 
 - Gave `WristCoachTests` a real test host. The suites still test logic, but the app now gets launched for the privilege.
 
+### 2026-12-02
+
+- Weights that are not finite are rejected now. A NaN weight used to pass validation and then fail inside the JSON encoder with a less useful error.
+- Programs can be exported as a versioned JSON file and read back with validation. The format version travels with the file, so an unreadable archive is refused instead of half-loaded.
+
+### 2026-12-01
+
+- Saved programs can be reordered now. A move changes the list order only, so the program keeps its own edit time.
+- An empty library now fills itself with editable copies of Push A, Pull A, and Legs. A store that already holds a program is left alone.
+
+### 2026-11-18
+
+- Added program copies. A copy gets a new program id and new exercise ids, because a copy that kept them would overwrite the original in the store and confuse the editor list.
+- Added a rough duration estimate. Each set costs 30 seconds of work plus the programmed rest, which is arithmetic, not a stopwatch.
+
+### 2026-11-13
+
+- Added program editing helpers. Adding, removing, and reordering an exercise returns a new program and stamps the edit time, which is what the phone editor will call.
+- Planned volume now totals in pounds. A program that mixed pounds and kilograms used to add the two as if they were the same unit.
+
 ### 2026-10-30
 
 - Added the watch-side receiver. It checks the envelope and the program before saving, which is the watch equivalent of reading the label first.
