@@ -77,10 +77,11 @@ APP="$(/usr/bin/find "$DATA_DIR/Build/Products" -maxdepth 3 -name '*.app' -type 
   || fail SETUP "search for built app bundle under $DATA_DIR/Build/Products failed"
 [[ -n "$APP" ]] || fail SETUP "built app bundle not found under $DATA_DIR/Build/Products"
 
-# Only rc 3 with "found nothing to terminate" is the benign app-not-running case.
 TERM_RC=0
 TERM_OUT="$(xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>&1)" || TERM_RC=$?
-if [[ "$TERM_RC" -ne 0 ]] && [[ "$TERM_OUT" != *"found nothing to terminate"* ]]; then
+if [[ "$TERM_RC" -ne 0 ]] && { [[ "$TERM_RC" -ne 3 ]] ||
+  [[ "$TERM_OUT" != *"found nothing to terminate"* ]] ||
+  [[ "$(/usr/bin/wc -l <<< "$TERM_OUT")" -ne 1 ]]; }; then
   fail INSTALL "simctl terminate $BUNDLE_ID failed (rc=$TERM_RC): $TERM_OUT"
 fi
 
