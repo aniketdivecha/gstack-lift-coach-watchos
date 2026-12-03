@@ -71,8 +71,12 @@ APP="$(/usr/bin/find "$DATA_DIR/Build/Products" -maxdepth 3 -name '*.app' -type 
   || fail SETUP "search for built app bundle under $DATA_DIR/Build/Products failed"
 [[ -n "$APP" ]] || fail SETUP "built app bundle not found under $DATA_DIR/Build/Products"
 
-# terminate fails only when the app is not running; install below catches real breakage.
-xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>/dev/null || true
+# Only rc 3 with "found nothing to terminate" is the benign app-not-running case.
+TERM_RC=0
+TERM_OUT="$(xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>&1)" || TERM_RC=$?
+if [[ "$TERM_RC" -ne 0 ]] && [[ "$TERM_OUT" != *"found nothing to terminate"* ]]; then
+  fail INSTALL "simctl terminate $BUNDLE_ID failed (rc=$TERM_RC): $TERM_OUT"
+fi
 
 if ! xcrun simctl install "$UDID" "$APP"; then
   fail INSTALL "simctl install $(basename "$APP") failed"
@@ -98,7 +102,7 @@ PROC="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Info.plist"
 [[ -n "$PROC" ]] || fail LOG-CLEAN "CFBundleExecutable is empty in $(basename "$APP")/Info.plist"
 
 LOG_OUT="$(xcrun simctl spawn "$UDID" log show --style compact \
-  --predicate "process == \"$PROC\"" --last 5m 2>/dev/null)" \
+  --predicate "process == \"$PROC\"" --last 5m)" \
   || fail LOG-CLEAN "log show for process '$PROC' failed"
 [[ -n "$LOG_OUT" ]] || fail LOG-CLEAN "log show returned no lines for process '$PROC'; cannot verify log cleanliness"
 
