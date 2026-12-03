@@ -13,6 +13,7 @@ struct WatchProgramReceiverTests {
         func program(id: UUID) async throws -> Program? { throw Failure.unavailable }
         func save(_ program: Program) async throws { throw Failure.unavailable }
         func delete(id: UUID) async throws { throw Failure.unavailable }
+        func move(id: UUID, to index: Int) async throws { throw Failure.unavailable }
     }
 
     @Test("a valid program message is saved")
