@@ -32,21 +32,21 @@ pass() {
 SIM_DEVICES="$(xcrun simctl list devices)" || fail SETUP "simctl list devices failed"
 
 # Sections headed "-- Unavailable: watchOS ... --" hold devices that cannot boot.
-UDID="$(awk '
+UDID="$(/usr/bin/awk '
   /^-- / { w = (tolower($0) ~ /watchos/ && tolower($0) !~ /unavailable/); next }
   !NF { next }
-  w && /\(Booted\)/ && match($0, /\([0-9A-Fa-f-]{8,}\)/) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
+  w && /\(Booted\)/ && match($0, /\([0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\)/) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
 ' <<< "$SIM_DEVICES")" || fail SETUP "could not parse simctl device list"
 
 if [[ -z "$UDID" ]]; then
   echo "No booted watchOS simulator; picking one (preferring $FALLBACK_DEVICE)" >&2
-  UDID="$(awk -v name="$FALLBACK_DEVICE" '
+  UDID="$(/usr/bin/awk -v name="$FALLBACK_DEVICE" '
     /^-- / { w = (tolower($0) ~ /watchos/ && tolower($0) !~ /unavailable/); next }
     !NF { next }
     !w { next }
     {
       u = ""
-      if (match($0, /\([0-9A-Fa-f-]{8,}\)/)) u = substr($0, RSTART + 1, RLENGTH - 2)
+      if (match($0, /\([0-9A-Fa-f]{8}(-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\)/)) u = substr($0, RSTART + 1, RLENGTH - 2)
       if (u == "") next
       if (index($0, name)) { print u; got = 1; exit }
       if (first == "") first = u
