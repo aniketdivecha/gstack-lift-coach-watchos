@@ -79,9 +79,21 @@ APP="$(/usr/bin/find "$DATA_DIR/Build/Products" -maxdepth 3 -name '*.app' -type 
 
 TERM_RC=0
 TERM_OUT="$(xcrun simctl terminate "$UDID" "$BUNDLE_ID" 2>&1)" || TERM_RC=$?
-if [[ "$TERM_RC" -ne 0 ]] && { [[ "$TERM_RC" -ne 3 ]] ||
-  [[ "$TERM_OUT" != *"found nothing to terminate"* ]] ||
-  [[ "$(/usr/bin/wc -l <<< "$TERM_OUT")" -ne 1 ]]; }; then
+TERM_BAD="$(printf '%s\n' "$TERM_OUT" | /usr/bin/awk -v bid="$BUNDLE_ID" '
+  !NF { next }
+  {
+    esc = bid; gsub(/[.]/, "[.]", esc)
+    if ($0 ~ /^(An error was encountered processing the command|Underlying error) \(domain=(NSPOSIXErrorDomain|com\.apple\.CoreSimulator\.SimError), code=3\):([[:space:]]+found nothing to terminate)?$/) next
+    if ($0 ~ "^Simulator device failed to terminate " esc "[.]$") next
+    if ($0 ~ "^[[:space:]]+The request to terminate \"" esc "\" failed[.] found nothing to terminate$") next
+    if ($0 ~ /^[[:space:]]*found nothing to terminate$/) next
+    print; exit
+  }')"
+TERM_BENIGN=0
+if [[ "$TERM_RC" -eq 3 ]] && [[ "$TERM_OUT" == *"found nothing to terminate"* ]] && [[ -z "$TERM_BAD" ]]; then
+  TERM_BENIGN=1
+fi
+if [[ "$TERM_RC" -ne 0 ]] && [[ "$TERM_BENIGN" -ne 1 ]]; then
   fail INSTALL "simctl terminate $BUNDLE_ID failed (rc=$TERM_RC): $TERM_OUT"
 fi
 

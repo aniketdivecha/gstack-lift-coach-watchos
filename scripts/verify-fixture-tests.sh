@@ -10,6 +10,16 @@ trap 'rm -rf "$WORK"' EXIT
 UUID_OK=AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE
 UUID_ALT=99999999-8888-7777-6666-555555555555
 BENIGN='An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=3): found nothing to terminate'
+BENIGN_MULTILINE='An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+found nothing to terminate'
+TAB=$'\t'
+BENIGN_LIVE="$(printf '%s\n' \
+  'An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):' \
+  'Simulator device failed to terminate com.gstack.wristcoach.' \
+  'found nothing to terminate' \
+  'Underlying error (domain=NSPOSIXErrorDomain, code=3):' \
+  "${TAB}The request to terminate \"com.gstack.wristcoach\" failed. found nothing to terminate" \
+  "${TAB}found nothing to terminate")"
 
 pass=0
 fail=0
@@ -79,6 +89,46 @@ check terminate_rc3_phrase_plus_second_error_fails 1 \
   VERIFY_SIM_TERMINATE_RC=3 \
   VERIFY_SIM_TERMINATE_OUT="$BENIGN
 FATAL: unable to terminate: real second error" \
+  -- "FAIL INSTALL"
+
+check terminate_rc3_nsposix_multiline_proceeds 0 \
+  VERIFY_SIM_DEVICES_FILE="$WORK/devices-booted.txt" \
+  VERIFY_SIM_TERMINATE_RC=3 \
+  VERIFY_SIM_TERMINATE_OUT="$BENIGN_MULTILINE" \
+  -- "PASS INSTALL" "PASS LOG-CLEAN"
+
+check terminate_rc1_nsposix_envelope_fails 1 \
+  VERIFY_SIM_DEVICES_FILE="$WORK/devices-booted.txt" \
+  VERIFY_SIM_TERMINATE_RC=1 \
+  VERIFY_SIM_TERMINATE_OUT="$BENIGN_MULTILINE" \
+  -- "FAIL INSTALL"
+
+check terminate_rc3_nsposix_live_envelope_proceeds 0 \
+  VERIFY_SIM_DEVICES_FILE="$WORK/devices-booted.txt" \
+  VERIFY_SIM_TERMINATE_RC=3 \
+  VERIFY_SIM_TERMINATE_OUT="$BENIGN_LIVE" \
+  -- "PASS INSTALL" "PASS LOG-CLEAN"
+
+check terminate_rc3_live_envelope_wrong_bundle_fails 1 \
+  VERIFY_SIM_DEVICES_FILE="$WORK/devices-booted.txt" \
+  VERIFY_SIM_TERMINATE_RC=3 \
+  VERIFY_SIM_TERMINATE_OUT="An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate other.bundle.
+found nothing to terminate" \
+  -- "FAIL INSTALL"
+
+check terminate_rc3_live_envelope_plus_extra_error_fails 1 \
+  VERIFY_SIM_DEVICES_FILE="$WORK/devices-booted.txt" \
+  VERIFY_SIM_TERMINATE_RC=3 \
+  VERIFY_SIM_TERMINATE_OUT="$BENIGN_LIVE
+also: permission denied" \
+  -- "FAIL INSTALL"
+
+check terminate_rc3_nsposix_plus_extra_error_fails 1 \
+  VERIFY_SIM_DEVICES_FILE="$WORK/devices-booted.txt" \
+  VERIFY_SIM_TERMINATE_RC=3 \
+  VERIFY_SIM_TERMINATE_OUT="$BENIGN_MULTILINE
+also: permission denied" \
   -- "FAIL INSTALL"
 
 check terminate_rc3_benign_alone_proceeds 0 \
@@ -164,8 +214,12 @@ if [ "$stub_rc" -eq 1 ] && [ -L "$WORK/guard-dd/build.log" ] && [ -f "$WORK/guar
   pass=$((pass + 1))
   echo "PASS build_log_symlink_refuses_unlink"
 else
+  link_kept=no
+  target_kept=no
+  [ -L "$WORK/guard-dd/build.log" ] && link_kept=yes
+  [ -f "$WORK/guard-target" ] && target_kept=yes
   fail=$((fail + 1))
-  echo "FAIL build_log_symlink_refuses_unlink: rc=$stub_rc, link kept: $([ -L "$WORK/guard-dd/build.log" ] && echo yes || echo no), target kept: $([ -f "$WORK/guard-target" ] && echo yes || echo no)" >&2
+  echo "FAIL build_log_symlink_refuses_unlink: rc=$stub_rc, link kept: $link_kept, target kept: $target_kept" >&2
   printf '%s\n' "$stub_out" >&2
 fi
 
