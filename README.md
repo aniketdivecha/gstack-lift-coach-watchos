@@ -137,7 +137,7 @@ xcodebuild test \
 
 Replace the destination name with one from the list above.
 
-These are logic tests. The `WristCoachTests` target has no test host: the core sources are compiled into both the app target and the test bundle, so the suites run without launching the watch UI. When you add a file under `WristCoach/Core`, `WristCoach/Models`, or `WristCoach/State`, add it to both targets or the tests will not see it.
+These are logic tests hosted by the `WristCoach` app: the core sources are compiled into both targets, so the suites exercise no watch UI, but the app is launched as the test host on the simulator. When you add a file under `WristCoach/Core`, `WristCoach/Models`, or `WristCoach/State`, add it to both targets or the tests will not see it.
 
 | Suite | What it covers |
 |-------|----------------|
@@ -221,6 +221,10 @@ The app must already be installed on that simulator, for example by running it o
 | Rep counts consistently high or low | Tune `defaultThreshold` for that exercise, then recalibrate |
 
 ## Changelog
+
+### 2026-12-03
+
+- Gave `WristCoachTests` a real test host. The suites still test logic, but the app now gets launched for the privilege.
 
 ### 2026-12-02
 
