@@ -12,5 +12,7 @@ if [[ "$DEVELOPER_DIR_PATH" == *CommandLineTools* && -d "$CLT_PLUGIN_DIR" ]]; th
   # SwiftPM does not search by default.
   exec swift test -Xswiftc -plugin-path -Xswiftc "$CLT_PLUGIN_DIR"
 else
-  exec swift test
+  swift test
 fi
+
+exec bash "$ROOT/scripts/verify-fixture-tests.sh"
