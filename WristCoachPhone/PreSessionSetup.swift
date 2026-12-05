@@ -166,10 +166,13 @@ struct ExerciseQueueView: View {
 }
 
 struct SessionFlowView: View {
-    private enum Step { case queue, done }
+    private enum Step { case queue, readiness, calibration, preSet }
 
     @State private var path: [Step] = []
     @State private var muscles = PreSessionFakes.muscleGroups
+    @State private var readiness = PreSessionFakes.readinessHRDenied
+    @State private var calibrationWeight = 40
+    @State private var preSetContext = PreSessionFakes.preSet
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -192,14 +195,21 @@ struct SessionFlowView: View {
         case .queue:
             ExerciseQueueView(
                 exercises: PreSessionFakes.queue,
-                onSelect: { _ in },
-                onBegin: { path.append(.done) }
+                onSelect: { exercise in
+                    if exercise.needsCalibration { path.append(.calibration) }
+                },
+                onBegin: { path.append(.readiness) }
             )
-        case .done:
-            Text("Session screens continue in the next PR.")
-                .font(WCTypography.body)
-                .foregroundStyle(.wcTextSecondary)
-                .wcScreen(alignment: .center)
+        case .readiness:
+            ReadinessGateView(snapshot: readiness, onContinue: { path.append(.preSet) })
+        case .calibration:
+            CalibrationView(
+                setup: PreSessionFakes.calibrationSetup,
+                weight: $calibrationWeight,
+                onStart: { path.append(.preSet) }
+            )
+        case .preSet:
+            PreSetView(context: preSetContext, onGo: {})
         }
     }
 }
