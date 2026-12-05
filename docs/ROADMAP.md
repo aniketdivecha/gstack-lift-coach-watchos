@@ -69,7 +69,7 @@ Watch app (SwiftUI, SwiftData, HealthKit)
 |---------|--------|
 | Apple Watch app | Working foundation |
 | WristCoachKit | In progress |
-| iPhone app | Planned, needs Xcode |
+| iPhone app | Primary iOS target landed (PR #10, in review) |
 | Phone to watch sync | Planned |
 | History sync | Planned |
 
@@ -97,7 +97,7 @@ Each step is sized for one focused session. Steps marked "needs Xcode" cannot be
 
 ### Phase 2: iPhone app (needs Xcode)
 
-- [ ] **2.1** Add an iOS app target and shared scheme
+- [x] **2.1** Add an iOS app target and shared scheme (PR #10, in review)
 - [ ] **2.2** Program list with empty state
 - [ ] **2.3** Program detail with exercise summary
 - [ ] **2.4** Program editor with add, remove, reorder, and edit
@@ -137,8 +137,8 @@ If a step needs Xcode and Xcode is not available, skip it, note it under Blocked
 
 ## Blocked
 
-- Phase 2 and Phase 3 need Xcode 26 or later. This machine has Command Line Tools only, so those steps cannot be built or verified locally.
-- Next action: install Xcode, run `sudo xcode-select -s /Applications/Xcode.app`, then resume the daily job at step 2.1.
+- Phase 2 and Phase 3 need Xcode 26 or later. Xcode is now installed, so the iOS target can be built and verified locally with `xcodebuild`. Watch-side verification is still pending the simulator estate work.
+- Next action: resume the daily job at step 2.2 (2.1 landed as PR #10).
 
 ## Progress log
 
@@ -163,3 +163,4 @@ If a step needs Xcode and Xcode is not available, skip it, note it under Blocked
 - 2026-12-01: empty libraries seed from the starter programs
 - 2026-12-02: non-finite weights rejected before send
 - 2026-12-02: versioned program archive for export and import
+- 2026-12-05: 2.1 WristCoachPhone iOS app target and shared scheme (PR #10)
