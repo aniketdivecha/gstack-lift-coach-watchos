@@ -4,10 +4,8 @@ import SwiftUI
 struct WristCoachPhoneApp: App {
     var body: some Scene {
         WindowGroup {
-            NavigationStack {
-                Text("WristCoach")
-            }
-            .preferredColorScheme(.dark)
+            RootView()
+                .preferredColorScheme(.dark)
         }
     }
 }
