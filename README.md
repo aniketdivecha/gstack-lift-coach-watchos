@@ -222,6 +222,10 @@ The app must already be installed on that simulator, for example by running it o
 
 ## Changelog
 
+### 2026-12-05
+
+- Added the WristCoachPhone iOS app target and its shared scheme. The phone side is now a primary target in the project instead of a planned one, ready for the program UI that follows.
+
 ### 2026-12-03
 
 - Gave `WristCoachTests` a real test host. The suites still test logic, but the app now gets launched for the privilege.
