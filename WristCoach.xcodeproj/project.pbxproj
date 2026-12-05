@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		CA0000000000000000000001 /* Companion/CompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000002 /* Companion/CompanionApp.swift */; };
+		CA0000000000000000000001 /* WristCoachPhone/WristCoachPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */; };
 		074F7FA77EBE4C068F80A0A5 /* WristCoach/Core/ProgressiveOverload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F246FA0F2C64CEDBC857852 /* WristCoach/Core/ProgressiveOverload.swift */; };
 		079C80D51B584F03A6D5960F /* WristCoach/Models/ExerciseLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D312D89497D3460680F81CE9 /* WristCoach/Models/ExerciseLibrary.swift */; };
 		091F1F70882942D2A5456D00 /* WristCoach/WristCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB46DEDEC84665AA76E242 /* WristCoach/WristCoachApp.swift */; };
@@ -86,8 +86,8 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXFileReference section */
-		CA0000000000000000000002 /* Companion/CompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Companion/CompanionApp.swift; sourceTree = SOURCE_ROOT; };
-		CA0000000000000000000003 /* WristCoachCompanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WristCoachCompanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoachPhone/WristCoachPhoneApp.swift; sourceTree = SOURCE_ROOT; };
+		CA0000000000000000000003 /* WristCoachPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WristCoachPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C124F61862846628B22AB19 /* WristCoach/Core/Protocols/HeartRateSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Core/Protocols/HeartRateSource.swift; sourceTree = SOURCE_ROOT; };
 		0F246FA0F2C64CEDBC857852 /* WristCoach/Core/ProgressiveOverload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Core/ProgressiveOverload.swift; sourceTree = SOURCE_ROOT; };
 		100000000000000000000101 /* FixtureSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests/WristCoachTests/FixtureSupport.swift; sourceTree = SOURCE_ROOT; };
@@ -129,12 +129,12 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
-		CA0000000000000000000004 /* Companion */ = {
+		CA0000000000000000000004 /* WristCoachPhone */ = {
 			isa = PBXGroup;
 			children = (
-				CA0000000000000000000002 /* Companion/CompanionApp.swift */,
+				CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */,
 			);
-			path = Companion;
+			path = WristCoachPhone;
 			sourceTree = SOURCE_ROOT;
 		};
 		1F6D6E2C4A0042978A52B4CA /* WristCoach */ = {
@@ -177,7 +177,7 @@
 			isa = PBXGroup;
 			children = (
 				AA7B40DDF4D84F2683EA2C31 /* WristCoach.appex */,
-				CA0000000000000000000003 /* WristCoachCompanion.app */,
+				CA0000000000000000000003 /* WristCoachPhone.app */,
 				100000000000000000000107 /* WristCoachTests.xctest */,
 			);
 			name = Products;
@@ -216,7 +216,7 @@
 		DE6E3FC19D0A4495A20C557F = {
 			isa = PBXGroup;
 			children = (
-				CA0000000000000000000004 /* Companion */,
+				CA0000000000000000000004 /* WristCoachPhone */,
 				1F6D6E2C4A0042978A52B4CA /* WristCoach */,
 				100000000000000000000110 /* Tests */,
 				98975206475B44609DA859C9 /* Products */,
@@ -260,9 +260,9 @@
 			productReference = 100000000000000000000107 /* WristCoachTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		CA0000000000000000000007 /* WristCoachCompanion */ = {
+		CA0000000000000000000007 /* WristCoachPhone */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = CA000000000000000000000A /* Build configuration list for PBXNativeTarget "WristCoachCompanion" */;
+			buildConfigurationList = CA000000000000000000000A /* Build configuration list for PBXNativeTarget "WristCoachPhone" */;
 			buildPhases = (
 				CA0000000000000000000006 /* Sources */,
 				CA0000000000000000000005 /* Frameworks */,
@@ -271,9 +271,9 @@
 			);
 			dependencies = (
 			);
-			name = WristCoachCompanion;
-			productName = WristCoachCompanion;
-			productReference = CA0000000000000000000003 /* WristCoachCompanion.app */;
+			name = WristCoachPhone;
+			productName = WristCoachPhone;
+			productReference = CA0000000000000000000003 /* WristCoachPhone.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -300,7 +300,7 @@
 			targets = (
 				D51E59E09B434B32AEA3DB19 /* WristCoach */,
 				100000000000000000000060 /* WristCoachTests */,
-				CA0000000000000000000007 /* WristCoachCompanion */,
+				CA0000000000000000000007 /* WristCoachPhone */,
 			);
 		};
 /* End PBXProject section */
@@ -329,7 +329,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CA0000000000000000000001 /* Companion/CompanionApp.swift in Sources */,
+				CA0000000000000000000001 /* WristCoachPhone/WristCoachPhoneApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -590,13 +590,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "WristCoach Companion";
+				INFOPLIST_KEY_CFBundleDisplayName = WristCoach;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.gstack.wristcoach.companion;
-				PRODUCT_NAME = WristCoachCompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstack.wristcoach.phone;
+				PRODUCT_NAME = WristCoachPhone;
 				SDKROOT = iphoneos;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 6.0;
@@ -612,13 +612,13 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "WristCoach Companion";
+				INFOPLIST_KEY_CFBundleDisplayName = WristCoach;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.2;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = com.gstack.wristcoach.companion;
-				PRODUCT_NAME = WristCoachCompanion;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstack.wristcoach.phone;
+				PRODUCT_NAME = WristCoachPhone;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -659,7 +659,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		CA000000000000000000000A /* Build configuration list for PBXNativeTarget "WristCoachCompanion" */ = {
+		CA000000000000000000000A /* Build configuration list for PBXNativeTarget "WristCoachPhone" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				CA0000000000000000000008 /* Debug */,

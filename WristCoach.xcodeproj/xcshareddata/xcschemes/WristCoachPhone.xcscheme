@@ -16,8 +16,8 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "CA0000000000000000000007"
-               BuildableName = "WristCoachCompanion.app"
-               BlueprintName = "WristCoachCompanion"
+               BuildableName = "WristCoachPhone.app"
+               BlueprintName = "WristCoachPhone"
                ReferencedContainer = "container:WristCoach.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -47,8 +47,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CA0000000000000000000007"
-            BuildableName = "WristCoachCompanion.app"
-            BlueprintName = "WristCoachCompanion"
+            BuildableName = "WristCoachPhone.app"
+            BlueprintName = "WristCoachPhone"
             ReferencedContainer = "container:WristCoach.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -64,8 +64,8 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "CA0000000000000000000007"
-            BuildableName = "WristCoachCompanion.app"
-            BlueprintName = "WristCoachCompanion"
+            BuildableName = "WristCoachPhone.app"
+            BlueprintName = "WristCoachPhone"
             ReferencedContainer = "container:WristCoach.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
