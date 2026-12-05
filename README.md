@@ -167,6 +167,24 @@ The script calls `swift test` from `WristCoachKit` and adds the Command Line Too
 
 Runs a headless end-to-end check on a watchOS simulator: picks the first booted watchOS device, or if none boots one from the available watchOS devices (preferring `Apple Watch Series 12 (46mm)`; devices under an `Unavailable` runtime are never picked), clean-builds the app into a temporary derived-data directory, installs and launches it, and after 20 seconds verifies the process is alive and the app's simulator log has no error/fault-level or crash-signature lines (SIGABRT, SIGSEGV, SIGBUS, SIGILL, EXC_BAD_ACCESS, EXC_CRASH, watchdog, fatal error). It prints one PASS/FAIL line per stage (`SETUP`, `BUILD`, `INSTALL`, `LAUNCH`, `ALIVE`, `LOG-CLEAN`), exits non-zero naming the first failing stage, and keeps its temporary directory (including the build log) when a stage fails.
 
+### Recorded flow harness
+
+```bash
+./scripts/flow-harness.sh
+```
+
+The per-build gate: runs the simulator verification above first, then every active flow in `scripts/flows.list` on the same simulator. Each flow relaunches the app with its `WRISTCOACH_V5_SCREEN` value (empty means a plain launch), waits 10 seconds, checks the process is still alive, and saves a screenshot to `build/flow-results/<flow>.png`. It prints one `PASS`/`FAIL`/`PENDING` line per flow plus a summary, and exits non-zero if any active flow fails. Options: `--flows FILE` uses a different manifest, `--out DIR` a different artifact directory.
+
+Flows are one per line in `scripts/flows.list`:
+
+```text
+name|screen|status|reason
+watch-picker|picker|active|
+ios-launch||pending|iPhone companion target is not on master yet (undrafted screens stack)
+```
+
+`status` is `active` (runs and can fail the build) or `pending` (skipped, prints its `reason`, never affects the exit code). The pending entries are placeholders for the iPhone flows and become active lines once the screens stack merges.
+
 ### Screenshot harness
 
 Any screen can be opened directly, without walking the flow, by setting `WRISTCOACH_V5_SCREEN`. Set it in the scheme under **Edit Scheme > Run > Arguments > Environment Variables**, or pass it at launch.
@@ -221,6 +239,10 @@ The app must already be installed on that simulator, for example by running it o
 | Rep counts consistently high or low | Tune `defaultThreshold` for that exercise, then recalibrate |
 
 ## Changelog
+
+### 2026-12-05
+
+- Added `scripts/flow-harness.sh` and `scripts/flows.list`: the simulator verification plus every recorded flow, as one command for a build job to run after every build.
 
 ### 2026-12-03
 

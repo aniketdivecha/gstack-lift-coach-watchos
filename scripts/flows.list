@@ -1,0 +1,7 @@
+# One recorded flow per line: name|screen|status|reason
+# screen is the WRISTCOACH_V5_SCREEN value; empty runs the plain app entry.
+watch-launch||active|
+watch-picker|picker|active|
+watch-summary|summary|active|
+ios-launch||pending|iPhone companion target is not on master yet (undrafted screens stack)
+ios-plan||pending|iPhone planning screens land with the undrafted screens stack
