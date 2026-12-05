@@ -137,7 +137,7 @@ If a step needs Xcode and Xcode is not available, skip it, note it under Blocked
 
 ## Blocked
 
-- Phase 2 and Phase 3 need Xcode 26 or later. This machine has Command Line Tools only, so those steps cannot be built or verified locally.
+- Phase 2 and Phase 3 need Xcode 26 or later. Xcode is now installed, so the iOS target can be built and verified locally with `xcodebuild`. Watch-side verification is still pending the simulator estate work.
 - Next action: resume the daily job at step 2.2 (2.1 landed as PR #10).
 
 ## Progress log
