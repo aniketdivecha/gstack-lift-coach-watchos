@@ -214,6 +214,10 @@ The app must already be installed on that simulator, for example by running it o
 
 ## Changelog
 
+### 2026-12-05
+
+- The watch app now launches into a glanceable recorder status screen. `RecorderLink` in WristCoachKit records heart-rate, rep, and session-state events through the transport, buffers them while the link is offline, and replays the buffer in order on reconnect. When the buffer fills, the oldest heart-rate sample is dropped before any rep or state event.
+
 ### 2026-12-02
 
 - Weights that are not finite are rejected now. A NaN weight used to pass validation and then fail inside the JSON encoder with a less useful error.
