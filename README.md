@@ -137,7 +137,7 @@ xcodebuild test \
 
 Replace the destination name with one from the list above.
 
-These are logic tests. The `WristCoachTests` target has no test host: the core sources are compiled into both the app target and the test bundle, so the suites run without launching the watch UI. When you add a file under `WristCoach/Core`, `WristCoach/Models`, or `WristCoach/State`, add it to both targets or the tests will not see it.
+These are logic tests hosted by the `WristCoach` app: the core sources are compiled into both targets, so the suites exercise no watch UI, but the app is launched as the test host on the simulator. When you add a file under `WristCoach/Core`, `WristCoach/Models`, or `WristCoach/State`, add it to both targets or the tests will not see it.
 
 | Suite | What it covers |
 |-------|----------------|
@@ -158,6 +158,14 @@ Motion fixtures live in `Tests/Fixtures`. `bench_press_8_reps.json` describes sa
 ```
 
 The script calls `swift test` from `WristCoachKit` and adds the Command Line Tools plugin path when full Xcode is not selected. CI runs the same script on a macOS runner.
+
+### Simulator verification
+
+```bash
+./scripts/verify-simulator.sh
+```
+
+Runs a headless end-to-end check on a watchOS simulator: picks the first booted watchOS device, or if none boots one from the available watchOS devices (preferring `Apple Watch Series 12 (46mm)`; devices under an `Unavailable` runtime are never picked), clean-builds the app into a temporary derived-data directory, installs and launches it, and after 20 seconds verifies the process is alive and the app's simulator log has no error/fault-level or crash-signature lines (SIGABRT, SIGSEGV, SIGBUS, SIGILL, EXC_BAD_ACCESS, EXC_CRASH, watchdog, fatal error). It prints one PASS/FAIL line per stage (`SETUP`, `BUILD`, `INSTALL`, `LAUNCH`, `ALIVE`, `LOG-CLEAN`), exits non-zero naming the first failing stage, and keeps its temporary directory (including the build log) when a stage fails.
 
 ### Screenshot harness
 
@@ -213,6 +221,30 @@ The app must already be installed on that simulator, for example by running it o
 | Rep counts consistently high or low | Tune `defaultThreshold` for that exercise, then recalibrate |
 
 ## Changelog
+
+### 2026-12-03
+
+- Gave `WristCoachTests` a real test host. The suites still test logic, but the app now gets launched for the privilege.
+
+### 2026-12-02
+
+- Weights that are not finite are rejected now. A NaN weight used to pass validation and then fail inside the JSON encoder with a less useful error.
+- Programs can be exported as a versioned JSON file and read back with validation. The format version travels with the file, so an unreadable archive is refused instead of half-loaded.
+
+### 2026-12-01
+
+- Saved programs can be reordered now. A move changes the list order only, so the program keeps its own edit time.
+- An empty library now fills itself with editable copies of Push A, Pull A, and Legs. A store that already holds a program is left alone.
+
+### 2026-11-18
+
+- Added program copies. A copy gets a new program id and new exercise ids, because a copy that kept them would overwrite the original in the store and confuse the editor list.
+- Added a rough duration estimate. Each set costs 30 seconds of work plus the programmed rest, which is arithmetic, not a stopwatch.
+
+### 2026-11-13
+
+- Added program editing helpers. Adding, removing, and reordering an exercise returns a new program and stamps the edit time, which is what the phone editor will call.
+- Planned volume now totals in pounds. A program that mixed pounds and kilograms used to add the two as if they were the same unit.
 
 ### 2026-10-30
 

@@ -59,4 +59,35 @@ struct ProgramPayloadTests {
             Issue.record("Unexpected error: \(error)")
         }
     }
+
+    @Test("a non-finite weight fails validation instead of encoding")
+    func nonFiniteWeightIsInvalidProgram() {
+        let broken = Program(
+            name: "Push A",
+            exercises: [
+                ProgramExercise(
+                    exerciseId: "bench_press",
+                    name: "Bench Press",
+                    targetSets: 4,
+                    targetReps: 8,
+                    targetWeight: .nan,
+                    restSeconds: 120
+                )
+            ]
+        )
+
+        #expect(!broken.isValid)
+
+        do {
+            _ = try ProgramPayload.message(for: broken)
+            Issue.record("Expected the program to be rejected")
+        } catch let error as ProgramPayloadError {
+            guard case .invalidProgram = error else {
+                Issue.record("Expected invalidProgram, got \(error)")
+                return
+            }
+        } catch {
+            Issue.record("Unexpected error: \(error)")
+        }
+    }
 }
