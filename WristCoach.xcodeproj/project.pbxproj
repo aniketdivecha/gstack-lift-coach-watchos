@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AAAA000000000000000000A1 /* WristCoachKit in Frameworks */ = {isa = PBXBuildFile; productRef = AAAA000000000000000000B2 /* WristCoachKit */; };
+		AAAA000000000000000000D0 /* WristCoach/Views/RecorderStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAA000000000000000000D1 /* WristCoach/Views/RecorderStatusView.swift */; };
 		074F7FA77EBE4C068F80A0A5 /* WristCoach/Core/ProgressiveOverload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F246FA0F2C64CEDBC857852 /* WristCoach/Core/ProgressiveOverload.swift */; };
 		079C80D51B584F03A6D5960F /* WristCoach/Models/ExerciseLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D312D89497D3460680F81CE9 /* WristCoach/Models/ExerciseLibrary.swift */; };
 		091F1F70882942D2A5456D00 /* WristCoach/WristCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB46DEDEC84665AA76E242 /* WristCoach/WristCoachApp.swift */; };
@@ -116,6 +118,7 @@
 		F22020BF5F4249C0964778CE /* WristCoach/Core/RepDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Core/RepDetector.swift; sourceTree = SOURCE_ROOT; };
 		F6D828A91F644AA9B46E5941 /* WristCoach/Views/WorkoutReadinessView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Views/WorkoutReadinessView.swift; sourceTree = SOURCE_ROOT; };
 		F8BE08C3715D4C2CA1B5D349 /* WristCoach/WristCoach.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WristCoach/WristCoach.entitlements; sourceTree = SOURCE_ROOT; };
+		AAAA000000000000000000D1 /* WristCoach/Views/RecorderStatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Views/RecorderStatusView.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -143,6 +146,7 @@
 				613F4DD91D064B38AA84D08E /* WristCoach/Views/ActiveSetView.swift */,
 				822792AC655C4755B7C47A58 /* WristCoach/Views/CalibrationView.swift */,
 				F21E8E7B265440F189898D67 /* WristCoach/Views/ContentView.swift */,
+				AAAA000000000000000000D1 /* WristCoach/Views/RecorderStatusView.swift */,
 				2513167EAC0B4152AACC5680 /* WristCoach/Views/ExerciseQueueView.swift */,
 				A6FE6514E68A4848AD27F4CE /* WristCoach/Views/MusclePickerView.swift */,
 				5AB4DDFB74CB4D7A8E6578B9 /* WristCoach/Views/RestView.swift */,
@@ -205,12 +209,39 @@
 		};
 /* End PBXGroup section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		AAAA000000000000000000C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AAAA000000000000000000A1 /* WristCoachKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AAAA000000000000000000B1 /* XCLocalSwiftPackageReference "WristCoachKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = WristCoachKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AAAA000000000000000000B2 /* WristCoachKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AAAA000000000000000000B1 /* XCLocalSwiftPackageReference "WristCoachKit" */;
+			productName = WristCoachKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
 /* Begin PBXNativeTarget section */
 		D51E59E09B434B32AEA3DB19 /* WristCoach */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8D88722959EB402188887D59 /* Build configuration list for PBXNativeTarget "WristCoach" */;
 			buildPhases = (
 				57A5A68E7E5A445FA0356586 /* Sources */,
+				AAAA000000000000000000C1 /* Frameworks */,
 				10A551E7F50C4C8C9EEB1201 /* Resources */,
 			);
 			buildRules = (
@@ -218,6 +249,9 @@
 			dependencies = (
 			);
 			name = WristCoach;
+			packageProductDependencies = (
+				AAAA000000000000000000B2 /* WristCoachKit */,
+			);
 			productName = WristCoach;
 			productReference = AA7B40DDF4D84F2683EA2C31 /* WristCoach.app */;
 			productType = "com.apple.product-type.application";
@@ -258,6 +292,9 @@
 				Base,
 			);
 			mainGroup = DE6E3FC19D0A4495A20C557F;
+			packageReferences = (
+				AAAA000000000000000000B1 /* XCLocalSwiftPackageReference "WristCoachKit" */,
+			);
 			productRefGroup = 98975206475B44609DA859C9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -313,6 +350,7 @@
 				7C8F4A6B07124DB3B44185AC /* WristCoach/Views/ActiveSetView.swift in Sources */,
 				840C2E38EEC34EB5918FCB33 /* WristCoach/Views/CalibrationView.swift in Sources */,
 				46580A41E3104F9FA7A9AE1A /* WristCoach/Views/ContentView.swift in Sources */,
+				AAAA000000000000000000D0 /* WristCoach/Views/RecorderStatusView.swift in Sources */,
 				334A42A1AE59400B81B2F58F /* WristCoach/Views/ExerciseQueueView.swift in Sources */,
 				F72812B9DC3A441D94D4B98A /* WristCoach/Views/MusclePickerView.swift in Sources */,
 				4D0C63C11AF94A7FAE10DE51 /* WristCoach/Views/RestView.swift in Sources */,

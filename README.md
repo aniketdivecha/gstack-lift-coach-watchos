@@ -26,6 +26,8 @@ Muscle picker -> Exercise queue -> Calibration (first time only) -> Readiness ga
   -> Active set -> Set complete -> Rest -> next exercise or Session summary
 ```
 
+The default screen is now the recorder status instead of this flow: link state, heart rate, rep count, and the number of events buffered while the phone link is down. The flow above stays in the codebase while the session state machine moves to the phone, and the screenshot screens still open through `WRISTCOACH_V5_SCREEN`.
+
 ## Product direction
 
 The next release adds an iPhone companion. The phone becomes the place to plan and review training; the watch stays the place to execute it. The watch remains usable on its own: with no program loaded, the muscle picker flow is unchanged.
