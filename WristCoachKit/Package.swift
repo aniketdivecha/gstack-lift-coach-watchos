@@ -13,6 +13,10 @@ let package = Package(
     ],
     targets: [
         .target(name: "WristCoachKit"),
-        .testTarget(name: "WristCoachKitTests", dependencies: ["WristCoachKit"])
+        .testTarget(
+            name: "WristCoachKitTests",
+            dependencies: ["WristCoachKit"],
+            resources: [.copy("fixtures")]
+        )
     ]
 )
