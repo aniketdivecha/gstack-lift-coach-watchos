@@ -34,7 +34,7 @@ The next release adds an iPhone companion. The phone becomes the place to plan a
 |---------|--------|
 | Apple Watch app | Working foundation |
 | `WristCoachKit` | Core slice complete |
-| iPhone app | Needs Xcode |
+| iPhone app | iOS target landed (PR #10, in review) |
 | WatchConnectivity transport | Needs Xcode |
 
 Shared models, validation, and the sync envelope live in `WristCoachKit`, a platform-neutral Swift package. The phased plan, current status, and daily progress log are in [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -221,6 +221,10 @@ The app must already be installed on that simulator, for example by running it o
 | Rep counts consistently high or low | Tune `defaultThreshold` for that exercise, then recalibrate |
 
 ## Changelog
+
+### 2026-12-05
+
+- Added the WristCoachPhone iOS app target and its shared scheme. The phone side is now a primary target in the project instead of a planned one, ready for the program UI that follows.
 
 ### 2026-12-03
 
