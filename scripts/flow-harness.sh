@@ -1,17 +1,6 @@
 #!/usr/bin/env bash
 # Per-build flow gate (issue #7): run scripts/verify-simulator.sh, then every
 # active flow in the manifest on the booted watchOS simulator.
-#
-# Usage:
-#   scripts/flow-harness.sh               # artifacts in build/flow-results
-#   scripts/flow-harness.sh --flows FILE  # alternate flow manifest
-#   scripts/flow-harness.sh --out DIR     # alternate artifact directory
-#
-# Manifest format (scripts/flows.list), one flow per line:
-#   name|screen|status|reason
-# screen is the WRISTCOACH_V5_SCREEN value (empty = plain app launch),
-# status is active or pending, reason is required for pending.
-# Any active flow failure exits non-zero; pending flows are skipped.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
