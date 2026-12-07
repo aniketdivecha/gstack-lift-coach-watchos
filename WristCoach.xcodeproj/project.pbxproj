@@ -10,6 +10,8 @@
 		CA0000000000000000000001 /* WristCoachPhone/WristCoachPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */; };
 		CB0000000000000000000001 /* WristCoachPhone/DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0000000000000000000002 /* WristCoachPhone/DesignTokens.swift */; };
 		CB0000000000000000000003 /* WristCoachPhone/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0000000000000000000004 /* WristCoachPhone/RootView.swift */; };
+		CB0000000000000000000005 /* WristCoachPhone/PreSessionSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0000000000000000000006 /* WristCoachPhone/PreSessionSetup.swift */; };
+		CB0000000000000000000007 /* WristCoachPhone/PreSessionGates.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0000000000000000000008 /* WristCoachPhone/PreSessionGates.swift */; };
 		074F7FA77EBE4C068F80A0A5 /* WristCoach/Core/ProgressiveOverload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F246FA0F2C64CEDBC857852 /* WristCoach/Core/ProgressiveOverload.swift */; };
 		079C80D51B584F03A6D5960F /* WristCoach/Models/ExerciseLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = D312D89497D3460680F81CE9 /* WristCoach/Models/ExerciseLibrary.swift */; };
 		091F1F70882942D2A5456D00 /* WristCoach/WristCoachApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0BB46DEDEC84665AA76E242 /* WristCoach/WristCoachApp.swift */; };
@@ -91,6 +93,8 @@
 		CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoachPhone/WristCoachPhoneApp.swift; sourceTree = SOURCE_ROOT; };
 		CB0000000000000000000002 /* WristCoachPhone/DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoachPhone/DesignTokens.swift; sourceTree = SOURCE_ROOT; };
 		CB0000000000000000000004 /* WristCoachPhone/RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoachPhone/RootView.swift; sourceTree = SOURCE_ROOT; };
+		CB0000000000000000000006 /* WristCoachPhone/PreSessionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoachPhone/PreSessionSetup.swift; sourceTree = SOURCE_ROOT; };
+		CB0000000000000000000008 /* WristCoachPhone/PreSessionGates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoachPhone/PreSessionGates.swift; sourceTree = SOURCE_ROOT; };
 		CA0000000000000000000003 /* WristCoachPhone.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WristCoachPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0C124F61862846628B22AB19 /* WristCoach/Core/Protocols/HeartRateSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Core/Protocols/HeartRateSource.swift; sourceTree = SOURCE_ROOT; };
 		0F246FA0F2C64CEDBC857852 /* WristCoach/Core/ProgressiveOverload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WristCoach/Core/ProgressiveOverload.swift; sourceTree = SOURCE_ROOT; };
@@ -139,6 +143,8 @@
 				CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */,
 				CB0000000000000000000002 /* WristCoachPhone/DesignTokens.swift */,
 				CB0000000000000000000004 /* WristCoachPhone/RootView.swift */,
+				CB0000000000000000000006 /* WristCoachPhone/PreSessionSetup.swift */,
+				CB0000000000000000000008 /* WristCoachPhone/PreSessionGates.swift */,
 			);
 			path = WristCoachPhone;
 			sourceTree = SOURCE_ROOT;
@@ -338,6 +344,8 @@
 				CA0000000000000000000001 /* WristCoachPhone/WristCoachPhoneApp.swift in Sources */,
 				CB0000000000000000000001 /* WristCoachPhone/DesignTokens.swift in Sources */,
 				CB0000000000000000000003 /* WristCoachPhone/RootView.swift in Sources */,
+				CB0000000000000000000005 /* WristCoachPhone/PreSessionSetup.swift in Sources */,
+				CB0000000000000000000007 /* WristCoachPhone/PreSessionGates.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
