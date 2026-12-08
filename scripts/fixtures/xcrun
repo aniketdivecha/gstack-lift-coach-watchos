@@ -1,0 +1,47 @@
+#!/bin/bash
+set -u
+sub="${1:-}"; [ $# -gt 0 ] && shift
+case "$sub" in
+  simctl)
+    cmd="${1:-}"; [ $# -gt 0 ] && shift
+    case "$cmd" in
+      list)
+        [ -n "${VERIFY_SIM_DEVICES_FILE:-}" ] && { cat "$VERIFY_SIM_DEVICES_FILE"; exit 0; }
+        printf '== Devices ==\n-- watchOS 12.0 --\n    Apple Watch Series 12 (46mm) (AAAAAAAA-BBBB-CCCC-DDDD-EEEEEEEEEEEE) (Booted)\n'
+        exit 0
+        ;;
+      boot|bootstatus|install)
+        [ "$cmd" = "install" ] && [ -n "${VERIFY_SIM_INSTALL_RC:-}" ] && exit "$VERIFY_SIM_INSTALL_RC"
+        exit 0
+        ;;
+      terminate)
+        printf '%s\n' "${VERIFY_SIM_TERMINATE_OUT:-}"
+        exit "${VERIFY_SIM_TERMINATE_RC:-0}"
+        ;;
+      launch)
+        [ -n "${VERIFY_SIM_LAUNCH_RC:-}" ] && exit "$VERIFY_SIM_LAUNCH_RC"
+        printf 'com.gstack.wristcoach: 1234\n'
+        exit 0
+        ;;
+      spawn)
+        [ $# -gt 0 ] && shift
+        first="${1:-}"; [ $# -gt 0 ] && shift
+        if [ "$first" = "launchctl" ]; then
+          printf '%s\n' "${VERIFY_SIM_LAUNCHCTL_OUT:-1  key  com.gstack.wristcoach}"
+          exit 0
+        fi
+        if [ "$first" = "log" ]; then
+          if [ -n "${VERIFY_SIM_LOGSHOW_FILE:-}" ]; then
+            cat "$VERIFY_SIM_LOGSHOW_FILE"
+          else
+            printf '%s\n' '2026-12-03 10:00:00.123 D WristCoach[4711]: fine'
+          fi
+          exit 0
+        fi
+        exit 0
+        ;;
+    esac
+    ;;
+esac
+printf 'fixtures/xcrun: unexpected invocation: %s\n' "$sub $*" >&2
+exit 64

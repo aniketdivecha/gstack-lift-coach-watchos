@@ -36,7 +36,7 @@ The next release adds an iPhone companion. The phone becomes the place to plan a
 |---------|--------|
 | Apple Watch app | Working foundation |
 | `WristCoachKit` | Core slice complete |
-| iPhone app | Needs Xcode |
+| iPhone app | iOS target landed (PR #10, in review) |
 | WatchConnectivity transport | Needs Xcode |
 
 Shared models, validation, and the sync envelope live in `WristCoachKit`, a platform-neutral Swift package. The phased plan, current status, and daily progress log are in [docs/ROADMAP.md](docs/ROADMAP.md).
@@ -139,7 +139,7 @@ xcodebuild test \
 
 Replace the destination name with one from the list above.
 
-These are logic tests. The `WristCoachTests` target has no test host: the core sources are compiled into both the app target and the test bundle, so the suites run without launching the watch UI. When you add a file under `WristCoach/Core`, `WristCoach/Models`, or `WristCoach/State`, add it to both targets or the tests will not see it.
+These are logic tests hosted by the `WristCoach` app: the core sources are compiled into both targets, so the suites exercise no watch UI, but the app is launched as the test host on the simulator. When you add a file under `WristCoach/Core`, `WristCoach/Models`, or `WristCoach/State`, add it to both targets or the tests will not see it.
 
 | Suite | What it covers |
 |-------|----------------|
@@ -160,6 +160,14 @@ Motion fixtures live in `Tests/Fixtures`. `bench_press_8_reps.json` describes sa
 ```
 
 The script calls `swift test` from `WristCoachKit` and adds the Command Line Tools plugin path when full Xcode is not selected. CI runs the same script on a macOS runner.
+
+### Simulator verification
+
+```bash
+./scripts/verify-simulator.sh
+```
+
+Runs a headless end-to-end check on a watchOS simulator: picks the first booted watchOS device, or if none boots one from the available watchOS devices (preferring `Apple Watch Series 12 (46mm)`; devices under an `Unavailable` runtime are never picked), clean-builds the app into a temporary derived-data directory, installs and launches it, and after 20 seconds verifies the process is alive and the app's simulator log has no error/fault-level or crash-signature lines (SIGABRT, SIGSEGV, SIGBUS, SIGILL, EXC_BAD_ACCESS, EXC_CRASH, watchdog, fatal error). It prints one PASS/FAIL line per stage (`SETUP`, `BUILD`, `INSTALL`, `LAUNCH`, `ALIVE`, `LOG-CLEAN`), exits non-zero naming the first failing stage, and keeps its temporary directory (including the build log) when a stage fails.
 
 ### Screenshot harness
 
@@ -219,6 +227,11 @@ The app must already be installed on that simulator, for example by running it o
 ### 2026-12-05
 
 - The watch app now launches into a glanceable recorder status screen. `RecorderLink` in WristCoachKit records heart-rate, rep, and session-state events through the transport, buffers them while the link is offline, and replays the buffer in order on reconnect. When the buffer fills, the oldest heart-rate sample is dropped before any rep or state event.
+- Added the WristCoachPhone iOS app target and its shared scheme. The phone side is now a primary target in the project instead of a planned one, ready for the program UI that follows.
+
+### 2026-12-03
+
+- Gave `WristCoachTests` a real test host. The suites still test logic, but the app now gets launched for the privilege.
 
 ### 2026-12-02
 
