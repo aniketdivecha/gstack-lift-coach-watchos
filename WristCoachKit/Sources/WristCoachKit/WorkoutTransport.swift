@@ -1,6 +1,7 @@
 import Foundation
 
 public protocol TransportService: Sendable {
+    var linkState: LinkState { get async }
     func send(_ event: WorkoutEvent) async throws
     func incomingEvents() -> AsyncStream<WorkoutEvent>
     func linkStateChanges() -> AsyncStream<LinkState>
