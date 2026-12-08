@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AAAA000000000000000000A1 /* WristCoachKit in Frameworks */ = {isa = PBXBuildFile; productRef = AAAA000000000000000000B2 /* WristCoachKit */; };
+		AAAA000000000000000000D0 /* WristCoach/Views/RecorderStatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAAA000000000000000000D1 /* WristCoach/Views/RecorderStatusView.swift */; };
 		CA0000000000000000000001 /* WristCoachPhone/WristCoachPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA0000000000000000000002 /* WristCoachPhone/WristCoachPhoneApp.swift */; };
 		CB0000000000000000000001 /* WristCoachPhone/DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0000000000000000000002 /* WristCoachPhone/DesignTokens.swift */; };
 		CB0000000000000000000003 /* WristCoachPhone/RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0000000000000000000004 /* WristCoachPhone/RootView.swift */; };
