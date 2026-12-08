@@ -242,7 +242,7 @@ The app must already be installed on that simulator, for example by running it o
 
 ### 2026-12-05
 
-- Added `scripts/flow-harness.sh` and `scripts/flows.list`: the simulator verification plus every recorded flow, as one command for a build job to run after every build.
+- The watch app now launches into a glanceable recorder status screen. `RecorderLink` in WristCoachKit records heart-rate, rep, and session-state events through the transport, buffers them while the link is offline, and replays the buffer in order on reconnect. When the buffer fills, the oldest heart-rate sample is dropped before any rep or state event.
 - Added the WristCoachPhone iOS app target and its shared scheme. The phone side is now a primary target in the project instead of a planned one, ready for the program UI that follows.
 
 ### 2026-12-03
