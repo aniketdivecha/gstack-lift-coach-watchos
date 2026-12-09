@@ -5,8 +5,12 @@ import SwiftData
 struct WristCoachApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .modelContainer(for: [ExerciseRecord.self, RestRecord.self, ExerciseCalibration.self])
+            if ProcessInfo.processInfo.environment["WRISTCOACH_V5_SCREEN"] != nil {
+                ContentView()
+                    .modelContainer(for: [ExerciseRecord.self, RestRecord.self, ExerciseCalibration.self])
+            } else {
+                RecorderStatusView()
+            }
         }
     }
 }
